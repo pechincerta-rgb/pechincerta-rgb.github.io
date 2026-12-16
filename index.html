@@ -1,0 +1,20 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Pechincerta | Ofertas do Mercado Livre</title>
+<style>
+body{margin:0;font-family:system-ui,Segoe UI,sans-serif;background:#f4f5f7;color:#14213d}
+header{background:#14213d;color:#fff;padding:18px 16px;text-align:center}
+header h1{margin:0;font-size:22px}header p{margin:6px 0 0;font-size:13px;color:#cbd5e1}
+.busca{display:block;margin:12px auto 0;max-width:420px;width:90%;padding:10px;border-radius:8px;border:0;font-size:15px}
+main{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;padding:12px;max-width:1000px;margin:auto}
+.card{background:#fff;border-radius:12px;padding:10px;text-decoration:none;color:inherit;display:flex;flex-direction:column;gap:6px;position:relative}
+.card img{width:100%;aspect-ratio:1;object-fit:contain}.num{position:absolute;top:8px;left:8px;background:#fcc419;font-weight:700;border-radius:6px;padding:2px 7px;font-size:13px}
+.nome{font-size:13px;line-height:1.3;max-height:3.9em;overflow:hidden}.preco{font-weight:700;font-size:17px}.preco s{font-weight:400;font-size:12px;color:#667085}
+.cta{background:#2d5bd7;color:#fff;text-align:center;border-radius:8px;padding:7px;font-size:13px;font-weight:600}
+footer{font-size:12px;color:#667085;padding:16px;text-align:center;max-width:700px;margin:auto}
+</style></head><body>
+<header><h1>Pechincerta</h1><p>Procure o número que aparece no post</p>
+<input class="busca" type="search" placeholder="Digite o nº do produto" oninput="filtrar(this.value)"></header>
+<main id="lista"><p>Nenhuma oferta no momento.</p></main>
+<footer>Links de afiliado: a Pechincerta pode receber comissão do Mercado Livre pelas compras feitas por estes links, sem custo extra para você. Preços e estoque podem mudar; confira na página do produto.</footer>
+<script>function filtrar(v){v=v.trim();document.querySelectorAll('.card').forEach(c=>{c.style.display=!v||c.id==='n'+v||c.innerText.toLowerCase().includes(v.toLowerCase())?'':'none'})}</script>
+</body></html>
