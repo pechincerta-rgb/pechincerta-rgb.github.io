@@ -99,8 +99,10 @@ footer .linha{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap
 <div class="linha"><span>© 2026 Pechincerta</span><span><a href="privacidade.html">Política de privacidade</a> · <a href="mailto:pechincerta@gmail.com">pechincerta@gmail.com</a></span></div></div></footer>
 <script>
 const cards=[...document.querySelectorAll('.card')],busca=document.querySelector('.busca');let cat='';
-function filtrar(){const v=(busca.value||'').trim().toLowerCase().replace(/^n[ºo°.]?\s*/,'');
-cards.forEach(c=>{const okc=!cat||c.dataset.cat===cat;const okb=!v||c.id==='n'+v||c.dataset.busca.includes(v);c.hidden=!(okc&&okb)})}
+const aviso=document.createElement('p');aviso.className='vazio';aviso.hidden=true;document.getElementById('grade').after(aviso);
+function filtrar(){const bruto=(busca.value||'').trim().toLowerCase();const num=bruto.match(/^(?:n[ºo°.]?\s*)?(\d+)$/);const v=bruto.replace(/^n[ºo°.]?\s*/,'');let vis=0;
+cards.forEach(c=>{const ok=num?c.id==='n'+num[1]:((!cat||c.dataset.cat===cat)&&(!v||c.dataset.busca.includes(v)));c.hidden=!ok;if(ok)vis++});
+aviso.hidden=vis>0||!bruto;aviso.textContent=num?'O nº '+num[1]+' não está mais na vitrine (o produto acabou ou foi trocado). Apague a busca para ver os outros achados.':'Nenhum produto encontrado para essa busca.';if(num&&vis){const c=document.getElementById('n'+num[1]);if(c)c.scrollIntoView({block:'center'})}}
 const sel=document.querySelector('.selcat');
 function escolher(f){cat=f;document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x.dataset.f===f));if(sel)sel.value=f;filtrar()}
 document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>escolher(b.dataset.f));if(sel)sel.onchange=()=>escolher(sel.value);
